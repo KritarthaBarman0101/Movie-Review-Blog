@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineReview - Movie Review Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Sen', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: red;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: red;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, red, rgb(255, 69, 12));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid red;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23111" width="1200" height="800"/><polygon fill="%23222" points="0,800 400,600 800,700 1200,500 1200,800"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Sen', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, red, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        
+        .featured-review {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            margin-top: -100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .featured-poster {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .featured-info h2 {
+            font-family: 'Sen', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: red;
+        }
+
+        .rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: #ffd93d;
+            font-size: 1.5rem;
+        }
+
+        .star.empty {
+            color: #444;
+        }
+
+        .review-excerpt {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Sen', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .movie-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.2);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: red;
+        }
+
+        .movie-excerpt {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        
+        .genre-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .genre-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 217, 61, 0.1));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            cursor: pointer;
+        }
+
+        .genre-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 217, 61, 0.2));
+        }
+
+        .genre-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: red;
+        }
+
+        .genre-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffd93d;
+        }
+
+        .blog-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        
+        .footer {
+            background: #111;
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: red;
+            margin-bottom: 1rem;
+            font-family: 'Sen', sans-serif;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: red;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #ccc;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: red;
+        }
+
+        .newsletter {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .newsletter input::placeholder {
+            color: #888;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        
+        body.light-mode {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .light-mode .navbar {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .light-mode .nav-item {
+            color: #333;
+        }
+
+        .light-mode .theme-toggle {
+            color: #333;
+        }
+
+        .light-mode .hero {
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f0f0f0" width="1200" height="800"/><polygon fill="%23e0e0e0" points="0,800 400,600 800,700 1200,500 1200,800"/></svg>');
+        }
+
+        .light-mode .featured-review {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        }
+
+        .light-mode .featured-card,
+        .light-mode .movie-card,
+        .light-mode .blog-card {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .light-mode .footer {
+            background: #333;
+        }
+
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .movie-grid,
+            .genre-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .movie-card,
+        .genre-card,
+        .blog-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: red;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: red;
+        }
+
+        .star-input-icon {
+            font-size: 1.5rem;
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-input-icon.hovered,
+        .star-input-icon.selected {
+            color: #ffd93d;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">CineReview</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-item active">Home</a></li>
+                <li><a href="#reviews" class="nav-item">Reviews</a></li>
+                <li><a href="#genres" class="nav-item">Genres</a></li>
+                <li><a href="#blog" class="nav-item">Blog</a></li>
+                <li><a href="#trending" class="nav-item">Trending</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-secondary">Login</a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your Next Favorite Film</h1>
+            <p>Expert reviews, insider insights, and cinematic storytelling</p>
+            <a href="#reviews" class="btn btn-primary">Explore Reviews</a>
+        </div>
+    </section>
+
+    
+    <section class="featured-review" style="background-image: url(https://images.wallpapersden.com/image/download/dune-part-two-poster_bmVuZWWUmZqaraWkpJRmbmdlrWZlbWU.jpg);">
+        <div class="container">
+            
+            <h2 class="section-title">Featured Review</h2>
+            <div class="featured-card">
+                <img src="https://image.tmdb.org/t/p/original/czembW0Rk1Ke7lCJGahbOhdCuhV.jpg" alt="Dune: Part Two" class="featured-poster">
+                <div class="featured-info">
+                    <h2>Dune: Part Two</h2>
+                    
+                    <div class="user-rating-section">
+                        <h4 style="margin-bottom: 0.5rem;">Rate this movie:</h4>
+                        <div class="star-input" data-movie="dune">
+                            <i class="fas fa-star star-input-icon" data-value="1"></i>
+                            <i class="fas fa-star star-input-icon" data-value="2"></i>
+                            <i class="fas fa-star star-input-icon" data-value="3"></i>
+                            <i class="fas fa-star star-input-icon" data-value="4"></i>
+                            <i class="fas fa-star star-input-icon" data-value="5"></i>
+                        </div>
+                        <p class="avg-rating" id="avg-rating-dune">Average Rating: 5.0</p>
+                    </div>
+
+                    <p class="review-excerpt">
+                        Denis Villeneuve delivers a masterpiece that surpasses even the ambitious first installment. 
+                        The film's visual grandeur is matched by its emotional depth, creating a cinematic experience 
+                        that feels both epic and intimate. Every frame is crafted with meticulous attention to detail...
+                    </p>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="background: rgba(76, 175, 80, 0.2); padding: 0.5rem 1rem; border-radius: 25px; color: #4caf50;">
+                            <strong>PROS:</strong> Stunning visuals, incredible sound design, powerful performances
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div style="background: rgba(244, 67, 54, 0.2); padding: 0.5rem 1rem; border-radius: 25px; color: #f44336;">
+                            <strong>CONS:</strong> Runtime might feel long for some viewers
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <a href="full_read_page.html" class="btn btn-primary">Read Full Review</a>
+                        <a href="https://youtu.be/Way9Dexny3w?si=BflWHZj46a_X2Hty" class="btn btn-secondary" style="margin-left: 1rem;">Watch Trailer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Movies -->
+    <section class="section" id="trending">
+        <div class="container">
+            <h2 class="section-title">Trending Reviews</h2>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_.jpg" alt="Oppenheimer" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Oppenheimer</h3>
+                        <div class="rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="movie-excerpt">Nolan's biographical masterpiece explores the complex moral landscape of scientific discovery...</p>
+                        <a href="#" class="btn btn-primary">Read Review</a>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p13472534_p_v8_am.jpg" alt="Barbie" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Barbie</h3>
+                        <div class="rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star empty"></i>
+                        </div>
+                        <p class="movie-excerpt">Greta Gerwig transforms a toy commercial into a brilliant commentary on modern society...</p>
+                        <a href="#" class="btn btn-primary">Read Review</a>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Spider-Verse" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Spider-Man: Across the Spider-Verse</h3>
+                        <div class="rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                        <p class="movie-excerpt">A visual feast that pushes animation boundaries while delivering emotional depth...</p>
+                        <a href="#" class="btn btn-primary">Read Review</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section" id="genres">
+        <div class="container">
+            <h2 class="section-title">Browse by Genre</h2>
+            <div class="genre-grid">
+                <div class="genre-card" onclick="window.location.href = 'action.html'">
+                    <i class="fas fa-fist-raised genre-icon"></i>
+                    <h3 class="genre-name">Action</h3>
+                    <p>High-octane thrills and spectacular stunts</p>
+                </div>
+                <div class="genre-card" onclick="filterByGenre('drama')">
+                    <i class="fas fa-theater-masks genre-icon"></i>
+                    <h3 class="genre-name">Drama</h3>
+                    <p>Compelling stories that touch the heart</p>
+                </div>
+                <div class="genre-card" onclick="filterByGenre('horror')">
+                    <i class="fas fa-ghost genre-icon"></i>
+                    <h3 class="genre-name">Horror</h3>
+                    <p>Spine-chilling tales of terror</p>
+                </div>
+                <div class="genre-card" onclick="filterByGenre('comedy')">
+                    <i class="fas fa-laugh genre-icon"></i>
+                    <h3 class="genre-name">Comedy</h3>
+                    <p>Laugh-out-loud entertainment</p>
+                </div>
+                <div class="genre-card" onclick="filterByGenre('sci-fi')">
+                    <i class="fas fa-rocket genre-icon"></i>
+                    <h3 class="genre-name">Sci-Fi</h3>
+                    <p>Futuristic visions and alien worlds</p>
+                </div>
+                <div class="genre-card" onclick="filterByGenre('romance')">
+                    <i class="fas fa-heart genre-icon"></i>
+                    <h3 class="genre-name">Romance</h3>
+                    <p>Love stories that warm the soul</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title">Latest Articles</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 200'><rect fill='%23444' width='350' height='200'/><text x='50%' y='50%' fill='%23ffd93d' font-size='14' text-anchor='middle' dy='.3em'>TOP 10 SCI-FI</text></svg>" alt="Top 10 Sci-Fi" class="blog-image">
+                    <div class="blog-content">
+                        <h3 class="blog-title">Top 10 Sci-Fi Films of the Decade</h3>
+                        <p class="blog-date">May 20, 2024</p>
+                        <p>From Blade Runner 2049 to Arrival, we count down the most groundbreaking science fiction films...</p>
+                        <a href="#" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 200'><rect fill='%23444' width='350' height='200'/><text x='50%' y='50%' fill='%23ffd93d' font-size='12' text-anchor='middle' dy='.3em'>BEHIND THE SCENES</text></svg>" alt="Behind the Scenes" class="blog-image">
+                    <div class="blog-content">
+                        <h3 class="blog-title">Behind the Scenes of Classic Films</h3>
+                        <p class="blog-date">May 18, 2024</p>
+                        <p>Discover the untold stories and fascinating trivia from cinema's most beloved classics...</p>
+                        <a href="#" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 200'><rect fill='%23444' width='350' height='200'/><text x='50%' y='50%' fill='%23ffd93d' font-size='14' text-anchor='middle' dy='.3em'>OSCAR PREDICTIONS</text></svg>" alt="Oscar Predictions" class="blog-image">
+                    <div class="blog-content">
+                        <h3 class="blog-title">2024 Oscar Predictions</h3>
+                        <p class="blog-date">May 15, 2024</p>
+                        <p>Our expert analysis of this year's most compelling Oscar races and surprise contenders...</p>
+                        <a href="#" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About CineReview</h3>
+                <p>We're passionate film enthusiasts dedicated to bringing you honest, insightful movie reviews and cinema analysis. Our team of critics explores every genre to help you discover your next favorite film.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#">Latest Reviews</a></p>
+                <p><a href="#">Top Rated Films</a></p>
+                <p><a href="#">Coming Soon</a></p>
+                <p><a href="#">Awards Coverage</a></p>
+                <p><a href="#">Film Festivals</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get the latest reviews and film news delivered to your inbox.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CineReview. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const themeIcon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+        function updateAverageRating(movieId) {
+    const ratings = JSON.parse(localStorage.getItem(`ratings_${movieId}`)) || [];
+    if (ratings.length === 0) return;
+    const avg = ratings.reduce((sum, r) => sum + r, 0) / ratings.length;
+    document.getElementById(`avg-rating-${movieId}`).textContent = `Average Rating: ${avg.toFixed(1)}`;
+}
+
+document.querySelectorAll('.star-input').forEach(starContainer => {
+    const movieId = starContainer.dataset.movie;
+    const stars = starContainer.querySelectorAll('.star-input-icon');
+
+    
+    stars.forEach(star => {
+        star.addEventListener('mouseenter', () => {
+            const val = parseInt(star.dataset.value);
+            stars.forEach(s => {
+                s.classList.toggle('hovered', parseInt(s.dataset.value) <= val);
+            });
+        });
+
+        star.addEventListener('mouseleave', () => {
+            stars.forEach(s => s.classList.remove('hovered'));
+        });
+
+        
+        star.addEventListener('click', () => {
+            const val = parseInt(star.dataset.value);
+            let stored = JSON.parse(localStorage.getItem(`ratings_${movieId}`)) || [];
+            stored.push(val);
+            localStorage.setItem(`ratings_${movieId}`, JSON.stringify(stored));
+
+            stars.forEach(s => {
+                s.classList.toggle('selected', parseInt(s.dataset.value) <= val);
+            });
+
+            updateAverageRating(movieId);
+            alert(`Thanks! You rated this ${val} star${val > 1 ? 's' : ''}.`);
+        });
+    });
+
+    
+    updateAverageRating(movieId);
+});
+    </script>
+</body>
+</html>

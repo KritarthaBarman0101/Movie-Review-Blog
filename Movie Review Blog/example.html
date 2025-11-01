@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Rating with IndexedDB</title>
+  <style>
+    body { font-family: Arial; padding: 2rem; background: #111; color: #fff; }
+    h2 { color: #ffd93d; }
+    .star { font-size: 1.5rem; color: #444; cursor: pointer; }
+    .star.selected, .star.hovered { color: #ffd93d; }
+    .movie-card { border: 1px solid #333; padding: 1rem; margin-top: 1rem; background: #222; }
+    .form-group { margin-bottom: 1rem; }
+    label, input { display: block; }
+    input { margin-top: 0.3rem; padding: 0.5rem; width: 200px; }
+    button { padding: 0.5rem 1rem; background: red; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+<h2>Movie Rating App (IndexedDB)</h2>
+
+<div class="form-group">
+  <label>Username</label>
+  <input type="text" id="username">
+</div>
+<div class="form-group">
+  <label>Email</label>
+  <input type="email" id="email">
+</div>
+<div class="form-group">
+  <label>Password</label>
+  <input type="password" id="password">
+</div>
+<button onclick="signupUser()">Sign Up</button>
+
+<div class="movie-card">
+  <h3>Dune: Part Two</h3>
+  <div id="rating-stars">
+    <span class="star" data-value="1">&#9733;</span>
+    <span class="star" data-value="2">&#9733;</span>
+    <span class="star" data-value="3">&#9733;</span>
+    <span class="star" data-value="4">&#9733;</span>
+    <span class="star" data-value="5">&#9733;</span>
+  </div>
+  <button onclick="rateMovie(1, 1)">Submit Rating</button>
+  <p id="avgRating">Average Rating: 0.0</p>
+</div>
+
+<script>
+const request = indexedDB.open("MovieRatingsDB", 1);
+let db;
+
+request.onupgradeneeded = function(event) {
+  db = event.target.result;
+  db.createObjectStore("users", { keyPath: "id", autoIncrement: true })
+    .createIndex("username", "username", { unique: true });
+  db.createObjectStore("movies", { keyPath: "id", autoIncrement: true });
+  db.createObjectStore("ratings", { keyPath: "id", autoIncrement: true })
+    .createIndex("movie_id", "movie_id");
+};
+
+request.onsuccess = function(event) {
+  db = event.target.result;
+  addMovie("Dune: Part Two");
+  getAverageRating(1);
+};
+
+function signupUser() {
+  const tx = db.transaction("users", "readwrite");
+  const store = tx.objectStore("users");
+  const user = {
+    username: document.getElementById("username").value,
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  };
+  store.add(user);
+  alert("User signed up!");
+}
+
+function addMovie(title) {
+  const tx = db.transaction("movies", "readwrite");
+  tx.objectStore("movies").add({ id: 1, title });
+}
+
+function rateMovie(userId, movieId) {
+  const rating = document.querySelectorAll(".star.selected").length;
+  const tx = db.transaction("ratings", "readwrite");
+  tx.objectStore("ratings").add({ user_id: userId, movie_id: movieId, rating });
+  getAverageRating(movieId);
+  alert(`You rated this movie ${rating} star(s)`);
+}
+
+function getAverageRating(movieId) {
+  const tx = db.transaction("ratings", "readonly");
+  const store = tx.objectStore("ratings").index("movie_id");
+  const ratings = [];
+  store.openCursor(IDBKeyRange.only(movieId)).onsuccess = function(event) {
+    const cursor = event.target.result;
+    if (cursor) {
+      ratings.push(cursor.value.rating);
+      cursor.continue();
+    } else {
+      const avg = ratings.length ? (ratings.reduce((a, b) => a + b) / ratings.length).toFixed(1) : 0.0;
+      document.getElementById("avgRating").textContent = `Average Rating: ${avg}`;
+    }
+  };
+}
+
+// Star selection
+const stars = document.querySelectorAll(".star");
+stars.forEach(star => {
+  star.addEventListener("mouseenter", () => {
+    const val = parseInt(star.dataset.value);
+    stars.forEach(s => s.classList.toggle("hovered", parseInt(s.dataset.value) <= val));
+  });
+  star.addEventListener("mouseleave", () => stars.forEach(s => s.classList.remove("hovered")));
+  star.addEventListener("click", () => {
+    const val = parseInt(star.dataset.value);
+    stars.forEach(s => s.classList.toggle("selected", parseInt(s.dataset.value) <= val));
+  });
+});
+</script>
+</body>
+</html>

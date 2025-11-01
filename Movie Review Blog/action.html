@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineReview - Action Movies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Sen', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: red;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: red;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, red, rgb(255, 69, 12));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid red;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23111" width="1200" height="600"/><polygon fill="%23222" points="0,600 300,400 600,500 900,300 1200,400 1200,600"/><circle fill="%23ff4444" opacity="0.1" cx="200" cy="150" r="80"/><circle fill="%23ff6b6b" opacity="0.1" cx="800" cy="100" r="60"/><rect fill="%23333" x="400" y="50" width="100" height="20" rx="10"/><rect fill="%23444" x="700" y="200" width="80" height="15" rx="7"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Sen', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, red, #ff4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        
+        .filter-section {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: red;
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #444;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: black;
+            cursor: pointer;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #444;
+            border-radius: 25px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: red;
+            border-color: red;
+        }
+
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-family: 'Sen', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        
+        .featured-action {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        }
+
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .featured-poster {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .featured-info h2 {
+            font-family: 'Sen', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: red;
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            background: rgba(255, 107, 107, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #ff6b6b;
+        }
+
+        .rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .star {
+            color: #ffd93d;
+            font-size: 1.5rem;
+        }
+
+        .star.empty {
+            color: #444;
+        }
+
+        .rating-text {
+            margin-left: 1rem;
+            color: #ccc;
+        }
+
+        .review-excerpt {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pros, .cons {
+            padding: 1rem;
+            border-radius: 15px;
+        }
+
+        .pros {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+        }
+
+        .cons {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            color: #f44336;
+        }
+
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.2);
+        }
+
+        .action-poster {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .action-info {
+            padding: 1.5rem;
+        }
+
+        .action-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: red;
+        }
+
+        .action-year {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-excerpt {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-rating-section {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .user-rating-section h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+        }
+
+        .star-input {
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .star-input-icon {
+            font-size: 1.2rem;
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star-input-icon.hovered,
+        .star-input-icon.selected {
+            color: #ffd93d;
+        }
+
+        .avg-rating {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        
+        .stats-section {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 69, 12, 0.1));
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: red;
+            font-family: 'Sen', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-top: 0.5rem;
+        }
+
+        
+        .footer {
+            background: #111;
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: red;
+            margin-bottom: 1rem;
+            font-family: 'Sen', sans-serif;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: red;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #ccc;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: red;
+        }
+
+        .newsletter {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .newsletter input::placeholder {
+            color: #888;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .movie-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.2);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: red;
+        }
+
+        .movie-excerpt {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .action-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: red;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff4444;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">CineReview</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-item">Home</a></li>
+                <li><a href="#reviews" class="nav-item">Reviews</a></li>
+                <li><a href="#genres" class="nav-item">Genres</a></li>
+                <li><a href="#blog" class="nav-item">Blog</a></li>
+                <li><a href="#trending" class="nav-item active">Action</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-secondary" style="color:red">Login</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Action Movies</h1>
+            <p>High-octane thrills, spectacular stunts, and adrenaline-pumping adventures</p>
+        </div>
+    </section>
+
+    
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-group">
+                <span class="filter-label">Sort by:</span>
+                <select class="filter-select" id="sortFilter">
+                    <option value="rating">Highest Rated</option>
+                    <option value="year">Newest First</option>
+                    <option value="title">A-Z</option>
+                    <option value="popularity">Most Popular</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Era:</span>
+                <button class="filter-btn active" data-era="all">All Time</button>
+                <button class="filter-btn" data-era="2020s">2020s</button>
+                <button class="filter-btn" data-era="2010s">2010s</button>
+                <button class="filter-btn" data-era="classics">Classics</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Subgenre:</span>
+                <button class="filter-btn active" data-subgenre="all">All</button>
+                <button class="filter-btn" data-subgenre="superhero">Superhero</button>
+                <button class="filter-btn" data-subgenre="spy">Spy</button>
+                <button class="filter-btn" data-subgenre="martial-arts">Martial Arts</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="featured-action">
+        <div class="container">
+            <h2 class="section-title">Featured Action Review</h2>
+            <div class="featured-card">
+                <img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p10854488_p_v8_ac.jpg" alt="Mad Max: Fury Road" class="featured-poster">
+                <div class="featured-info">
+                    <h2>Mad Max: Fury Road</h2>
+                    <div class="movie-meta">
+                        <span class="meta-item">2015</span>
+                        <span class="meta-item">R</span>
+                        <span class="meta-item">120 min</span>
+                        <span class="meta-item">George Miller</span>
+                    </div>
+                    
+                    <div class="user-rating-section">
+                        <h4>Rate this movie:</h4>
+                        <div class="star-input" data-movie="madmax">
+                            <i class="fas fa-star star-input-icon" data-value="1"></i>
+                            <i class="fas fa-star star-input-icon" data-value="2"></i>
+                            <i class="fas fa-star star-input-icon" data-value="3"></i>
+                            <i class="fas fa-star star-input-icon" data-value="4"></i>
+                            <i class="fas fa-star star-input-icon" data-value="5"></i>
+                        </div>
+                        <p class="avg-rating" id="avg-rating-madmax">Average Rating: 4.8</p>
+                    </div>
+
+                    <p class="review-excerpt">
+                        George Miller returns to the wasteland with a masterpiece of practical effects and relentless action. 
+                        Fury Road is a two-hour chase sequence that never lets up, featuring some of the most spectacular 
+                        vehicle stunts ever filmed. Charlize Theron's Furiosa is a force of nature, matching Tom Hardy's 
+                        Max in intensity and determination.
+                    </p>
+                    
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <strong>PROS:</strong> Incredible practical effects, non-stop action, powerful performances, stunning cinematography
+                        </div>
+                        <div class="cons">
+                            <strong>CONS:</strong> Minimal dialogue might not appeal to all viewers
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#" class="btn btn-primary">Read Full Review</a>
+                        <a href="#" class="btn btn-secondary">Watch Trailer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">247</div>
+                    <div class="stat-label">Action Movies Reviewed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.2</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Movies Worth Watching</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15K</div>
+                    <div class="stat-label">User Ratings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">All Action Movies</h2>
+            <div class="action-grid" id="actionGrid">
+            </div>
+        </div>
+    </section>
+
+    
+
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About CineReview</h3>
+                <p>We're passionate film enthusiasts dedicated to bringing you honest, insightful movie reviews and cinema analysis. Our team of critics explores every genre to help you discover your next favorite film.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#">Latest Reviews</a></p>
+                <p><a href="#">Top Rated Films</a></p>
+                <p><a href="#">Coming Soon</a></p>
+                <p><a href="#">Awards Coverage</a></p>
+                <p><a href="#">Film Festivals</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get the latest reviews and film news delivered to your inbox.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CineReview. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        
+  const actionMovies = [
+    {
+      title: "John Wick: Chapter 4",
+      year: 2023,
+      rating: 4.5,
+      poster: "https://i.pinimg.com/736x/0f/4a/1b/0f4a1b35000e35a557f6f5e854909e8b.jpg",
+      excerpt: "Keanu Reeves delivers his most intense performance yet in this spectacular action finale.",
+      genres: ["Action", "Thriller"],
+      subgenre: "spy",
+      era: "2020s"
+    },
+    {
+      title: "Top Gun: Maverick",
+      year: 2022,
+      rating: 4.8,
+      poster: "https://m.media-amazon.com/images/M/MV5BMDBkZDNjMWEtOTdmMi00NmExLTg5MmMtNTFlYTJlNWY5YTdmXkEyXkFqcGc@._V1_.jpg",
+      excerpt: "Tom Cruise soars to new heights in this long-awaited sequel that exceeds all expectations.",
+      genres: ["Action", "Drama"],
+      subgenre: "all",
+      era: "2020s"
+    },
+    {
+      title: "Avengers: Endgame",
+      year: 2019,
+      rating: 4.7,
+      poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_FMjpg_UX1000_.jpg",
+      excerpt: "The epic conclusion to the Marvel saga delivers emotional depth alongside spectacular action.",
+      genres: ["Action", "Sci-Fi"],
+      subgenre: "superhero",
+      era: "2010s"
+    },
+    {
+      title: "Mission: Impossible - Fallout",
+      year: 2018,
+      rating: 4.6,
+      poster: "https://m.media-amazon.com/images/M/MV5BMTk3NDY5MTU0NV5BMl5BanBnXkFtZTgwNDI3MDE1NTM@._V1_.jpg",
+      excerpt: "Ethan Hunt is back with the most jaw-dropping stunts and story twists of the series.",
+      genres: ["Action", "Thriller"],
+      subgenre: "spy",
+      era: "2010s"
+    }
+  ];
+
+  function renderMovies(movies) {
+    const container = document.getElementById("actionGrid");
+    container.innerHTML = "";
+
+    movies.forEach(movie => {
+      const movieCard = document.createElement("div");
+      movieCard.className = "action-grid";
+      movieCard.innerHTML = `
+        <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+        <h3>${movie.title} (${movie.year})</h3>
+        <p><strong>Rating:</strong> ${movie.rating} ⭐</p>
+        <p>${movie.excerpt}</p>
+        <p><em>${movie.genres.join(', ')} | ${movie.subgenre} | ${movie.era}</em></p>
+      `;
+      container.appendChild(movieCard);
+    });
+  }
+
+  
+  window.onload = () => {
+    renderMovies(actionMovies);
+  };
+</script>

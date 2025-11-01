@@ -1,0 +1,160 @@
+body 
+{
+    font-family: Arial, sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+.content .hero-section .video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: -1;
+}
+.content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: center;
+    font-size: 2rem;
+    padding: 20px;
+}
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    z-index: 0;
+}
+.navbar 
+{
+    background-color: #000;
+    padding: 10px 30px;
+    display: flex;
+    gap: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+.navbar a 
+{
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+.navbar a:hover 
+{
+    color: #e50914;
+}
+.container 
+{
+    padding: 20px;
+    padding-top: 80px;
+}
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    color: #fff;
+}
+        .hero-section video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1500px;
+            height: 700px;
+            object-fit: fill; /* Stretch video to fill without cropping */
+            aspect-ratio: 16 / 9; /* Adjust to your video’s aspect ratio */
+            z-index: -1;
+        }
+        .hero-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .hero-buttons button {
+            background-color: #e50914;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .hero-buttons button:hover {
+            background-color: #b20710;
+        }
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .movie-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            background-color: rgba(51, 51, 51, 0.7); /* Slight transparency for blur */
+            padding-bottom: 10px;
+        }
+        
+        .movie-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .movie-title {
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        /* Initially hide the description and rating */
+        .movie-description, .movie-rating {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.3s ease, max-height 0.3s ease;
+            text-align: center;
+            padding: 0 10px;
+            font-size: 14px;
+            color: #bbb;
+        }
+        
+        /* On hover, expand the movie card and show description/rating */
+        .movie-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .movie-card:hover .movie-description,
+        .movie-card:hover .movie-rating {
+            opacity: 1;
+            max-height: 100px;
+        }
+        
